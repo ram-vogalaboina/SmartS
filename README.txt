@@ -1,120 +1,239 @@
 # 🅿️ Smart Spot Parking
 
-> A secure, scalable, and user-friendly full-stack parking management system
-> for real-time slot booking, wallet payments, vehicle management,
-> and complete booking history tracking.
+A full-stack parking management system built with Node.js, Express.js, MongoDB, and JWT authentication. The platform enables secure vehicle management, real-time parking slot booking, digital wallet transactions, and booking history tracking through an intuitive web interface.
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![【entity-MongoDB¦canonical_name=MongoDB】](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+## 🚀 Live Demo
 
----
+Coming Soon
 
-## 📖 Table of Contents
+## 📌 Overview
 
-- [About The Project](#-about-the-project)
-- [Key Features](#-key-features)
-- [Tech Stack](#️-tech-stack)
-- [System Architecture](#️-system-architecture)
-- [Project Structure](#-project-structure)
-- [Installation & Setup](#️-installation--setup)
-- [API Overview](#-api-overview)
-- [Security Features](#-security-features)
-- [Screenshots](#-screenshots)
-- [What I Learned](#-what-i-learned)
-- [Future Enhancements](#-future-enhancements)
-- [Author](#-author)
+Smart Spot Parking is designed to simplify parking operations by providing a centralized platform for vehicle registration, slot booking, wallet payments, and booking management.
+
+The system allows users to securely manage vehicles, view available slots, make bookings, track transaction history, and monitor parking activity from a single dashboard.
 
 ---
 
-## 📖 About The Project
+## ✨ Features
 
-**Smart Spot Parking** is a full-stack web application built to solve
-real-world parking problems — finding available slots, booking instantly,
-paying securely, and managing all parking activity in one place.
-
-Users can create an account, add their vehicles, check real-time slot
-availability, book a parking slot, pay using wallet balance, and track
-their complete booking and transaction history.
-
-The project is built with a focus on **clean architecture, secure
-authentication, scalable backend design, and real-world usability.**
-
-### 🎯 Problem It Solves
-
-- Drivers waste time searching for parking slots
-- No centralized system to book slots in advance
-- Manual payment and no booking records
-- Parking owners have no proper management system
-
-### 💡 Solution
-
-Smart Spot Parking provides a digital platform where users can
-book slots in seconds, manage vehicles, pay via wallet, and view
-full history — all from a single dashboard.
-
----
-
-## ✨ Key Features
-
-### 🔐 1. User Authentication
+### 🔐 Authentication & Security
 - User Registration & Login
-- JWT-based secure authentication
-- Password hashing with bcrypt
-- Protected routes & session handling
+- JWT Authentication
+- Password Hashing with bcrypt
+- Protected API Routes
 
-### 🚗 2. Vehicle Management
-- Add new vehicles
-- View all registered vehicles
-- Update vehicle details
-- Delete vehicles
+### 🚗 Vehicle Management
+- Add Vehicles
+- View Registered Vehicles
+- Delete Vehicles
+- Default Vehicle Selection
 
-### 🅿️ 3. Parking Slot Booking
-- View available parking slots
-- Real-time slot availability check
-- Book slot instantly
-- Cancel booking
-- Prevent double-booking
+### 🅿️ Smart Parking
+- Real-Time Slot Availability
+- Instant Slot Booking
+- Booking Cancellation
+- Booking Status Tracking
 
-### 💳 4. Wallet Management
-- Add wallet balance
-- Auto-deduct amount on booking
-- View wallet balance
-- Secure transaction handling
+### 💳 Digital Wallet
+- Wallet Top-Up
+- Automatic Payment Deduction
+- Wallet Balance Tracking
+- Transaction History
 
-### 🧾 5. Transaction History
-- Complete list of all wallet transactions
-- Credit & debit records
-- Date, amount & booking reference
+### 📊 Dashboard
+- User Profile Information
+- Active Bookings
+- Wallet Details
+- Parking Statistics
 
-### 📜 6. Booking History
-- View past bookings
-- View upcoming / active bookings
-- Booking status tracking
-
-### 📱 7. Responsive UI
-- Clean & modern interface
-- Mobile-friendly design
-- Easy navigation
+### 📱 Responsive Interface
+- Mobile Friendly Design
+- Clean User Experience
+- Easy Navigation
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | HTML, CSS, JavaScript |
-| **Backend** | Node.js, Express.js |
-| **Database** | MongoDB, Mongoose |
-| **Authentication** | JWT, bcrypt |
-| **API Testing** | Postman |
-| **Version Control** | Git, GitHub |
-| **Code Editor** | VS Code |
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB
+- Mongoose
+
+### Authentication
+- JWT
+- bcrypt
+
+### Tools
+- Git
+- GitHub
+- Postman
+- VS Code
 
 ---
 
 ## 🏗️ System Architecture
+
+```text
+Client
+   │
+   ▼
+Frontend (HTML, CSS, JavaScript)
+   │
+   ▼
+Node.js + Express.js API
+   │
+   ├── Authentication
+   ├── Vehicle Management
+   ├── Booking Management
+   ├── Wallet Management
+   └── Transaction Management
+   │
+   ▼
+MongoDB Database
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+SmartSpot/
+│
+├── server.js
+├── package.json
+├── models/
+├── routes/
+├── middleware/
+├── public/
+├── controllers/
+└── database/
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/ram-vogalaboina/SmartS.git
+cd SmartS
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start MongoDB
+
+```bash
+mongod
+```
+
+### Run Application
+
+```bash
+node server.js
+```
+
+### Open Browser
+
+```text
+http://localhost:3000
+```
+
+---
+
+## 🔑 Demo Account
+
+```text
+Email: demo@smartspot.com
+Password: demo123
+```
+
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint | Description |
+|----------|----------|----------|
+| POST | /api/signup | Register User |
+| POST | /api/login | User Login |
+| GET | /api/me | User Profile |
+| GET | /api/dashboard | Dashboard Data |
+| GET | /api/slots | Available Slots |
+| POST | /api/bookings | Create Booking |
+| DELETE | /api/bookings/:id | Cancel Booking |
+| GET | /api/vehicles | User Vehicles |
+| POST | /api/vehicles | Add Vehicle |
+| GET | /api/wallet | Wallet Balance |
+| POST | /api/wallet/topup | Add Funds |
+| GET | /api/transactions | Transaction History |
+
+---
+
+## 🔒 Security Features
+
+- JWT-Based Authentication
+- Password Hashing with bcrypt
+- Protected Backend Routes
+- Secure User Sessions
+- MongoDB Data Protection
+
+---
+
+## 📸 Screenshots
+
+### Login Page
+![Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Booking System
+![Booking](screenshots/booking.png)
+
+---
+
+## 🎯 Key Highlights
+
+- Full-Stack Web Application
+- RESTful API Architecture
+- MongoDB Integration
+- Secure Authentication System
+- Digital Wallet Functionality
+- Vehicle & Slot Management
+- Scalable Backend Design
+
+---
+
+## 🚀 Future Improvements
+
+- QR Code Entry & Exit
+- Real-Time Notifications
+- Online Payment Gateway
+- Admin Dashboard
+- Mobile Application
+- GPS-Based Parking Navigation
+
+---
+
+## 👨‍💻 Author
+
+**Ram Vogalaboina**
+
+- GitHub: https://github.com/ram-vogalaboina
+- LinkedIn: https://linkedin.com/in/ram-vogalaboina-b51a45387
+
+⭐ If you found this project interesting, consider giving it a star.
