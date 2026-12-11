@@ -17,13 +17,11 @@ const JWT_SECRET = 'smartspot_secret_key_2024'; // change in production
 //   mongodb+srv://<user>:<password>@cluster.mongodb.net/smartspot
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/smartspot';
 
-mongoose.connect(MONGO_URI)
-  .then(() => console.log('✅ MongoDB connected:', MONGO_URI))
-  .catch(err => {
-    console.error('❌ MongoDB connection failed:', err.message);
-    console.error('Make sure MongoDB is running: mongod');
-  });
+const mongoose = require("mongoose");
 
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.error("MongoDB Error:", err));
 // ─── Schemas & Models ──────────────────────────────────────────────────────────
 
 const userSchema = new mongoose.Schema({
