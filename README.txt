@@ -1,63 +1,120 @@
-===========================================================
-  SMART SPOT PARKING — MongoDB + Node.js Backend
-===========================================================
+# 🅿️ Smart Spot Parking
 
-REQUIREMENTS
-------------
-- Node.js  (https://nodejs.org)
-- MongoDB  (local) or MongoDB Atlas (cloud)
+> A secure, scalable, and user-friendly full-stack parking management system
+> for real-time slot booking, wallet payments, vehicle management,
+> and complete booking history tracking.
 
-SETUP
------
-1. Install dependencies:
-     npm install
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![【entity-MongoDB¦canonical_name=MongoDB】](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-2. Start MongoDB locally:
-     mongod
-   OR set your Atlas URI as an environment variable:
-     $env:MONGO_URI = "mongodb+srv://<user>:<pass>@cluster.mongodb.net/smartspot"
+---
 
-3. Start the server:
-     node server.js
+## 📖 Table of Contents
 
-4. Open in browser:
-     http://localhost:3000
+- [About The Project](#-about-the-project)
+- [Key Features](#-key-features)
+- [Tech Stack](#️-tech-stack)
+- [System Architecture](#️-system-architecture)
+- [Project Structure](#-project-structure)
+- [Installation & Setup](#️-installation--setup)
+- [API Overview](#-api-overview)
+- [Security Features](#-security-features)
+- [Screenshots](#-screenshots)
+- [What I Learned](#-what-i-learned)
+- [Future Enhancements](#-future-enhancements)
+- [Author](#-author)
 
-DEMO LOGIN
-----------
-  Email:    demo@smartspot.com
-  Password: demo123
+---
 
-API ROUTES
-----------
-  POST   /api/signup            - Register new user
-  POST   /api/login             - Login, returns JWT token
-  GET    /api/me                - Current user profile
-  GET    /api/dashboard         - Dashboard stats
-  GET    /api/slots?level=B1    - Get slots for a level (B1/B2/B3)
-  GET    /api/bookings          - User's active bookings
-  POST   /api/bookings          - Create booking (deducts wallet)
-  DELETE /api/bookings/:id      - Cancel booking
-  GET    /api/vehicles          - User's vehicles
-  POST   /api/vehicles          - Add vehicle
-  DELETE /api/vehicles/:id      - Remove vehicle
-  GET    /api/wallet            - Wallet balance
-  POST   /api/wallet/topup      - Add money to wallet
-  GET    /api/transactions      - Transaction history
-  GET    /api/history           - All bookings (all statuses)
+## 📖 About The Project
 
-MONGODB COLLECTIONS
--------------------
-  users          - name, email, phone, password (hashed), walletBalance
-  vehicles       - userId, number, type, color, isDefault
-  slots          - slotId, level (B1/B2/B3), status, type (90 slots seeded)
-  bookings       - userId, slotId, level, vehicle, price, duration, status
-  transactions   - userId, type (payment/topup), amount, description
+**Smart Spot Parking** is a full-stack web application built to solve
+real-world parking problems — finding available slots, booking instantly,
+paying securely, and managing all parking activity in one place.
 
-NOTES
------
-- Passwords are hashed with bcrypt (never stored in plaintext)
-- Auth uses JWT tokens (stored in localStorage as ss_token)
-- Slots are seeded automatically on first run (90 slots × 3 levels)
-- For production: change JWT_SECRET in server.js, use Atlas URI, add HTTPS
-===========================================================
+Users can create an account, add their vehicles, check real-time slot
+availability, book a parking slot, pay using wallet balance, and track
+their complete booking and transaction history.
+
+The project is built with a focus on **clean architecture, secure
+authentication, scalable backend design, and real-world usability.**
+
+### 🎯 Problem It Solves
+
+- Drivers waste time searching for parking slots
+- No centralized system to book slots in advance
+- Manual payment and no booking records
+- Parking owners have no proper management system
+
+### 💡 Solution
+
+Smart Spot Parking provides a digital platform where users can
+book slots in seconds, manage vehicles, pay via wallet, and view
+full history — all from a single dashboard.
+
+---
+
+## ✨ Key Features
+
+### 🔐 1. User Authentication
+- User Registration & Login
+- JWT-based secure authentication
+- Password hashing with bcrypt
+- Protected routes & session handling
+
+### 🚗 2. Vehicle Management
+- Add new vehicles
+- View all registered vehicles
+- Update vehicle details
+- Delete vehicles
+
+### 🅿️ 3. Parking Slot Booking
+- View available parking slots
+- Real-time slot availability check
+- Book slot instantly
+- Cancel booking
+- Prevent double-booking
+
+### 💳 4. Wallet Management
+- Add wallet balance
+- Auto-deduct amount on booking
+- View wallet balance
+- Secure transaction handling
+
+### 🧾 5. Transaction History
+- Complete list of all wallet transactions
+- Credit & debit records
+- Date, amount & booking reference
+
+### 📜 6. Booking History
+- View past bookings
+- View upcoming / active bookings
+- Booking status tracking
+
+### 📱 7. Responsive UI
+- Clean & modern interface
+- Mobile-friendly design
+- Easy navigation
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | HTML, CSS, JavaScript |
+| **Backend** | Node.js, Express.js |
+| **Database** | MongoDB, Mongoose |
+| **Authentication** | JWT, bcrypt |
+| **API Testing** | Postman |
+| **Version Control** | Git, GitHub |
+| **Code Editor** | VS Code |
+
+---
+
+## 🏗️ System Architecture
