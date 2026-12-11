@@ -1,239 +1,162 @@
 # 🅿️ Smart Spot Parking
 
-A full-stack parking management system built with Node.js, Express.js, MongoDB, and JWT authentication. The platform enables secure vehicle management, real-time parking slot booking, digital wallet transactions, and booking history tracking through an intuitive web interface.
+**A Full-Stack Smart Parking Management System**
 
-## 🚀 Live Demo
+Smart Spot Parking is a web-based parking management application developed using **Node.js, Express.js, and MongoDB**. It provides a centralized platform for managing vehicles, booking parking slots, handling digital wallet transactions, and tracking parking activity through a user-friendly dashboard.
 
-Coming Soon
+The application features secure JWT-based authentication, real-time parking slot availability, and automated wallet payment processing.
 
-## 📌 Overview
+## ✨ Key Features
 
-Smart Spot Parking is designed to simplify parking operations by providing a centralized platform for vehicle registration, slot booking, wallet payments, and booking management.
+- **User Authentication:** Secure registration and login using JWT authentication and bcrypt password hashing.
+- **Vehicle Management:** Add, view, and delete registered vehicles, with default vehicle selection.
+- **Parking Management:** View parking slot availability, book slots, cancel bookings, and track booking status.
+- **Digital Wallet:** Add wallet funds, process booking payments, and monitor wallet balances.
+- **Transaction History:** Maintain a record of wallet top-ups and parking payments.
+- **User Dashboard:** View profile information, active bookings, wallet balance, and parking statistics.
+- **Responsive Interface:** Clean and user-friendly interface designed for desktop and mobile devices.
 
-The system allows users to securely manage vehicles, view available slots, make bookings, track transaction history, and monitor parking activity from a single dashboard.
+## 🛠️ Technology Stack
 
----
-
-## ✨ Features
-
-### 🔐 Authentication & Security
-- User Registration & Login
-- JWT Authentication
-- Password Hashing with bcrypt
-- Protected API Routes
-
-### 🚗 Vehicle Management
-- Add Vehicles
-- View Registered Vehicles
-- Delete Vehicles
-- Default Vehicle Selection
-
-### 🅿️ Smart Parking
-- Real-Time Slot Availability
-- Instant Slot Booking
-- Booking Cancellation
-- Booking Status Tracking
-
-### 💳 Digital Wallet
-- Wallet Top-Up
-- Automatic Payment Deduction
-- Wallet Balance Tracking
-- Transaction History
-
-### 📊 Dashboard
-- User Profile Information
-- Active Bookings
-- Wallet Details
-- Parking Statistics
-
-### 📱 Responsive Interface
-- Mobile Friendly Design
-- Clean User Experience
-- Easy Navigation
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-
-### Backend
-- Node.js
-- Express.js
-
-### Database
-- MongoDB
-- Mongoose
-
-### Authentication
-- JWT
-- bcrypt
-
-### Tools
-- Git
-- GitHub
-- Postman
-- VS Code
-
----
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| API Development | RESTful APIs |
+| Development Tools | Git, GitHub, Postman, VS Code |
 
 ## 🏗️ System Architecture
 
 ```text
-Client
-   │
-   ▼
-Frontend (HTML, CSS, JavaScript)
-   │
-   ▼
-Node.js + Express.js API
-   │
-   ├── Authentication
-   ├── Vehicle Management
-   ├── Booking Management
-   ├── Wallet Management
-   └── Transaction Management
-   │
-   ▼
-MongoDB Database
+             Client
+                |
+                ▼
+       Frontend Application
+        HTML, CSS, JavaScript
+                |
+                ▼
+        Express.js REST API
+                |
+        ┌───────┼────────┐
+        ▼       ▼        ▼
+   Authentication Booking  Wallet
+        |       |        |
+        └───────┼────────┘
+                ▼
+         MongoDB Database
 ```
-
----
 
 ## 📂 Project Structure
 
 ```text
-SmartSpot/
+SmartS/
 │
 ├── server.js
 ├── package.json
+│
 ├── models/
 ├── routes/
+├── controllers/
 ├── middleware/
 ├── public/
-├── controllers/
 └── database/
 ```
 
----
+## ⚙️ Getting Started
 
-## ⚙️ Installation
-
-### Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ram-vogalaboina/SmartS.git
 cd SmartS
 ```
 
-### Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Start MongoDB
+### 3. Configure MongoDB
 
-```bash
-mongod
+Make sure MongoDB is installed and running locally.
+
+Default database connection:
+
+```text
+mongodb://127.0.0.1:27017/smartspot
 ```
 
-### Run Application
+### 4. Start the Application
 
 ```bash
 node server.js
 ```
 
-### Open Browser
+### 5. Open in Browser
 
 ```text
 http://localhost:3000
 ```
 
----
-
-## 🔑 Demo Account
-
-```text
-Email: demo@smartspot.com
-Password: demo123
-```
-
----
-
 ## 📡 API Endpoints
 
 | Method | Endpoint | Description |
-|----------|----------|----------|
-| POST | /api/signup | Register User |
-| POST | /api/login | User Login |
-| GET | /api/me | User Profile |
-| GET | /api/dashboard | Dashboard Data |
-| GET | /api/slots | Available Slots |
-| POST | /api/bookings | Create Booking |
-| DELETE | /api/bookings/:id | Cancel Booking |
-| GET | /api/vehicles | User Vehicles |
-| POST | /api/vehicles | Add Vehicle |
-| GET | /api/wallet | Wallet Balance |
-| POST | /api/wallet/topup | Add Funds |
-| GET | /api/transactions | Transaction History |
+|---|---|---|
+| POST | `/api/signup` | Register a new user |
+| POST | `/api/login` | Authenticate user |
+| GET | `/api/me` | Retrieve user profile |
+| GET | `/api/dashboard` | Get dashboard data |
+| GET | `/api/slots` | View parking slots |
+| POST | `/api/bookings` | Create a booking |
+| DELETE | `/api/bookings/:id` | Cancel a booking |
+| GET | `/api/vehicles` | Retrieve vehicles |
+| POST | `/api/vehicles` | Add a vehicle |
+| GET | `/api/wallet` | View wallet balance |
+| POST | `/api/wallet/topup` | Add wallet funds |
+| GET | `/api/transactions` | View transaction history |
 
----
+## 🔐 Security
 
-## 🔒 Security Features
+- JWT-based user authentication.
+- Password hashing using bcryptjs.
+- Authentication middleware for protected API routes.
+- Token-based access to user-specific resources.
+- Backend validation for protected operations.
 
-- JWT-Based Authentication
-- Password Hashing with bcrypt
-- Protected Backend Routes
-- Secure User Sessions
-- MongoDB Data Protection
+## 📸 Application Screenshots
 
----
+Add screenshots of the actual application to showcase its interface and functionality.
 
-## 📸 Screenshots
+| Login Page | Dashboard |
+|---|---|
+| `screenshots/login.png` | `screenshots/dashboard.png` |
 
-### Login Page
-![Login](screenshots/login.png)
+| Parking Booking |
+|---|
+| `screenshots/booking.png` |
 
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
+## 🚀 Future Enhancements
 
-### Booking System
-![Booking](screenshots/booking.png)
-
----
-
-## 🎯 Key Highlights
-
-- Full-Stack Web Application
-- RESTful API Architecture
-- MongoDB Integration
-- Secure Authentication System
-- Digital Wallet Functionality
-- Vehicle & Slot Management
-- Scalable Backend Design
-
----
-
-## 🚀 Future Improvements
-
-- QR Code Entry & Exit
-- Real-Time Notifications
-- Online Payment Gateway
-- Admin Dashboard
-- Mobile Application
-- GPS-Based Parking Navigation
-
----
+- QR code-based parking entry and exit.
+- Real-time booking notifications.
+- Online payment gateway integration.
+- Admin dashboard and parking analytics.
+- GPS-based parking navigation.
+- Mobile application support.
 
 ## 👨‍💻 Author
 
 **Ram Vogalaboina**
 
-- GitHub: https://github.com/ram-vogalaboina
-- LinkedIn: https://linkedin.com/in/ram-vogalaboina-b51a45387
+B.Tech Computer Science and Engineering (AI & ML)  
+SR University
 
-⭐ If you found this project interesting, consider giving it a star.
+- **GitHub:** https://github.com/ram-vogalaboina
+- **LinkedIn:** https://linkedin.com/in/ram-vogalaboina-b51a45387
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
