@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard - Smart Spot Parking</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+:root{--bg:#f4f7fb;--card:#fff;--card2:#f8fafc;--border:#e6ecf3;--text:#0b1d33;--muted:#667693;--muted2:#98a8c3;--teal:#0fd1b5;--dark:#08162f;--dark2:#13294e;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--blue:#60a5fa}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+.hidden{display:none!important}
+button{cursor:pointer}input,select{outline:none}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-box{width:100%;max-width:1120px;background:#fff;border-radius:24px;overflow:hidden;display:flex;box-shadow:0 20px 80px -20px rgba(8,22,47,.25);border:1px solid var(--border)}
+.auth-left{width:44%;background:var(--dark);color:#fff;padding:28px;display:flex;flex-direction:column}
+.auth-right{width:56%;padding:26px 28px;max-height:90vh;overflow:auto}
+.badge{display:inline-flex;background:var(--teal);color:var(--dark);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;background:var(--card2);padding:4px;border-radius:12px;width:fit-content}
+.tabs button{border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;background:transparent;color:var(--muted)}
+.tabs button.active{background:var(--dark);color:#fff}
+.field{margin-bottom:12px}
+.field label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:block}
+.field input,.field select{width:100%;height:44px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:var(--card2);font-size:14px}
+.field input:focus,.field select:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(15,209,181,.15)}
+.field small{font-size:11px;color:var(--muted2);display:block;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;height:48px;border:none;border-radius:12px;font-weight:700;font-size:14px}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:disabled{opacity:.5}
+.btn-teal{background:var(--teal);color:var(--dark);font-weight:800}
+.btn-ghost{background:var(--card2);border:1px solid var(--border)}
+.error{color:var(--red);font-size:11px;margin-top:4px;display:none}
+.error.show{display:block}
+.success{color:var(--green);font-size:11px;margin-top:4px;display:none}
+.success.show{display:block}
+.valid{border-color:var(--green)!important}
+.invalid{border-color:var(--red)!important}
+#dash{display:flex;min-height:100vh}
+.side{width:250px;background:var(--dark);color:#fff;position:fixed;top:0;bottom:0;left:0;padding:14px 12px;display:flex;flex-direction:column;z-index:20}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.logo-mark{width:36px;height:36px;background:#fff;color:var(--dark);border-radius:10px;display:grid;place-items:center;font-weight:800}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow:auto}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px 10px;border-radius:10px;color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;cursor:pointer}
+.nav a.active,.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a .count{margin-left:auto;background:var(--teal);color:var(--dark);font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px}
+.main{margin-left:250px;flex:1;padding:14px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.search{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;width:340px;max-width:100%}
+.search input{border:none;background:transparent;width:100%;font-size:13px}
+.pill{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
+.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 4px 20px -10px rgba(8,22,47,.12)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.stat .k{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.stat .v{font-size:22px;font-weight:800}
+.stat .t{font-size:11px;margin-top:4px;color:var(--muted)}
+.grid2-main{display:grid;grid-template-columns:1.65fr .65fr;gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.level-tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.level-tabs button{border:1px solid var(--border);background:var(--card2);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.level-tabs button.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.filters{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.filters button{border:1px solid var(--border);background:#fff;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:600}
+.filters button.active{background:var(--teal);border-color:var(--teal);color:var(--dark);font-weight:800}
+.parking{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.spot{height:46px;border-radius:8px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;background:var(--card2);transition:.15s}
+.spot:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(0,0,0,.2)}
+.spot.free{background:#e6fbf7;border-color:var(--teal);color:#0a9e89}
+.spot.occ{background:#e2e8f0;color:#64748b;cursor:not-allowed}
+.spot.res{background:#fef3c7;border-color:#fcd34d;color:#92400e;cursor:not-allowed}
+.spot.ev{background:#dbeafe;border-color:var(--blue);color:#1e40af}
+.spot.mine{background:var(--dark);color:#fff;outline:2px solid var(--teal);box-shadow:0 0 0 4px rgba(15,209,181,.2)}
+.spot small{font-size:8px;opacity:.8;margin-top:1px}
+.booking{background:linear-gradient(135deg,var(--dark),var(--dark2));color:#fff;border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.qr{width:64px;height:64px;background:#fff;border-radius:8px;display:grid;place-items:center;color:#000;font-weight:800;font-size:10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card2);font-size:13px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.act{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-size:12px}
+.act:hover{border-color:var(--teal)}
+.act b{display:block;font-size:18px;margin-bottom:4px}
+.bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.modal{position:fixed;inset:0;background:rgba(8,22,47,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.3);border:1px solid var(--border);max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{display:block}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.grid2-main{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.side{width:64px}.side span,.side .logo b,.side #userBox span{display:none}.main{margin-left:64px}.parking{grid-template-columns:repeat(5,1fr)}.auth-box{flex-direction:column}.auth-left,.auth-right{width:100%}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.actions{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div id="dash"><div id="navWrap"><div class="side"><div class="logo"><div class="logo-mark">P</div><div><b>Smart Spot</b><div style="font-size:9px;opacity:.6;letter-spacing:.12em">PARKING OS</div></div></div><nav class="nav">
+<a href="dashboard.html" class="active">📊 <span>Dashboard</span></a>
+<a href="livemap.html" class="">🗺️ <span>Live Map</span><span class="count">LIVE</span></a>
+<a href="mybookings.html" class="">🎫 <span>Bookings</span><span class="count" id="bookCount">1</span></a>
+<a href="vehicles.html" class="">🚗 <span>Vehicles</span><span class="count" id="vehCount">1</span></a>
+<a href="wallet.html" class="">💳 <span>Wallet</span></a>
+<a href="history.html" class="">📈 <span>History</span></a>
+<a onclick="logout()">🚪 <span>Logout</span></a></nav>
+<div style="margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:12px;display:flex;gap:8px;align-items:center"><div style="width:32px;height:32px;border-radius:999px;background:#fff;color:var(--dark);display:grid;place-items:center;font-weight:800">S</div><div><div style="font-size:13px;font-weight:700" id="uName">Sahithi</div><div style="font-size:11px;opacity:.6">TS 09 AB 1234 • Premium</div></div></div></div></div><div class="main"><div class="top"><h2>Good morning, <span id="greetName">Sahithi</span> 👋</h2><div class="pill"><span class="dot"></span><span>2,417</span> LIVE • Hyderabad • B1</div></div>
+<div class="stats"><div class="card stat"><div class="k">Available</div><div class="v" id="stAvail">--</div><div class="t">Live spots</div></div><div class="card stat"><div class="k">Wallet</div><div class="v">₹<span id="walletBal">850</span></div><div class="t">Balance</div></div><div class="card stat"><div class="k">Bookings</div><div class="v" id="stBook">1</div><div class="t">This week</div></div><div class="card stat"><div class="k">Vehicles</div><div class="v" id="vehCountLabel">1</div><div class="t">Saved</div></div><div class="card stat"><div class="k">Spent</div><div class="v">₹<span id="stSpent">240</span></div><div class="t">This month</div></div><div class="card stat"><div class="k">Time Left</div><div class="v" id="timer">01:00:00</div><div class="t">Current booking</div></div></div>
+<div class="grid2-main"><div class="card"><h3>Current Booking</h3><div class="booking" style="margin-top:10px"><div style="display:flex;justify-content:space-between"><div><b id="curSlot">A12 • Level B1</b><br><small>Jubilee Hills • Hyderabad</small></div><div class="qr" id="qrSlot">A12</div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-teal" style="height:36px" onclick="location.href='livemap.html'">View Live Map →</button><button class="btn btn-ghost" style="height:36px;color:#fff;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2)" onclick="showToast('Extended by 1 hour • +₹60')">Extend +1h</button></div></div></div>
+<div class="card"><h3>Quick Actions</h3><div class="actions" style="margin-top:10px"><div class="act" onclick="location.href='livemap.html'"><b>🗺️</b>Live Map</div><div class="act" onclick="location.href='mybookings.html'"><b>🎫</b>Bookings</div><div class="act" onclick="location.href='vehicles.html'"><b>🚗</b>Vehicles</div><div class="act" onclick="location.href='wallet.html'"><b>💳</b>Wallet</div></div></div></div>
+<div class="card"><h3>Upcoming</h3><div class="list" id="upcoming" style="margin-top:10px"></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Tip: Click Live Map → pick a green slot → Book. It saves to My Bookings.</p></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+// ── SmartSpot Dashboard — MongoDB backend via /api ─────────────────────────────
+const token = localStorage.getItem('ss_token');
+if(!token){location.href='index.html';}
+function hdrs(){return {'Authorization':'Bearer '+token,'Content-Type':'application/json'};}
+function showToast(m){let t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function logout(){if(confirm('Logout?')){localStorage.removeItem('ss_token');localStorage.removeItem('ss_name');location.href='index.html';}}
+let sec=3600;
+setInterval(()=>{if(sec>0){sec--;let h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('timer').textContent=h+':'+m+':'+s}},1000);
+
+async function loadDashboard(){
+  try{
+    const r=await fetch('/api/dashboard',{headers:hdrs()});
+    if(r.status===401){location.href='index.html';return;}
+    const d=await r.json();
+    // Name
+    let name=d.name||localStorage.getItem('ss_name')||'User';
+    document.getElementById('uName').textContent=name;
+    document.getElementById('greetName').textContent=name;
+    // Stats
+    document.getElementById('walletBal').textContent=d.walletBalance||0;
+    document.getElementById('stAvail').textContent=d.freeSlots||0;
+    document.getElementById('stBook').textContent=d.bookingsThisWeek||0;
+    document.getElementById('vehCountLabel').textContent=d.vehicleCount||0;
+    document.getElementById('vehCount').textContent=d.vehicleCount||0;
+    document.getElementById('stSpent').textContent=d.spentThisMonth||0;
+    // Active booking
+    if(d.activeBooking){
+      let ab=d.activeBooking;
+      document.getElementById('curSlot').textContent=ab.slotId+' • Level '+ab.level;
+      document.getElementById('qrSlot').textContent=ab.slotId;
+      if(ab.expiresAt){let left=Math.max(0,Math.floor((new Date(ab.expiresAt)-Date.now())/1000));sec=left;}
+    }
+    // Upcoming bookings list
+    let ul=document.getElementById('upcoming');
+    if(d.upcomingBookings&&d.upcomingBookings.length){
+      ul.innerHTML=d.upcomingBookings.map(x=>`<div class=item>🅿️ <div><b>${x.slotId} • Level ${x.level}</b><br><small>${x.vehicle} • ₹${x.price}</small></div></div>`).join('');
+    } else {
+      ul.innerHTML='<div class=item style="color:var(--muted)">No active bookings. Click Live Map to book a spot.</div>';
+    }
+  }catch(e){showToast('Could not load data. Is the server running?');}
+}
+loadDashboard();
+</script></body></html>
