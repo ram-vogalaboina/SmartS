@@ -157,3 +157,9 @@ SR University
 ---
 
 ⭐ If you find this project interesting, consider giving it a star!
+
+
+vogalaboinaramcharan_db_user
+U4eorZ9g2BSCekj2
+
+mongodb+srv://<db_username>:<db_password>@cluster0.whdpsjr.mongodb.net/

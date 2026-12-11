@@ -9,19 +9,21 @@ const jwt = require('jsonwebtoken');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
-const JWT_SECRET = 'smartspot_secret_key_2024'; // change in production
 
-// ─── MongoDB Connection ────────────────────────────────────────────────────────
-// Default: local MongoDB. To use Atlas, replace the URI:
-//   mongodb+srv://<user>:<password>@cluster.mongodb.net/smartspot
+// Environment Variables
+const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/smartspot';
+const JWT_SECRET = process.env.JWT_SECRET || 'smartspot_secret_key_2024';
 
-const mongoose = require("mongoose");
+// MongoDB Connection
+mongoose.connect(MONGO_URI)
+  .then(() => {
+    console.log('✅ MongoDB Connected');
+  })
+  .catch((err) => {
+    console.error('❌ MongoDB Error:', err);
+  });
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.error("MongoDB Error:", err));
 // ─── Schemas & Models ──────────────────────────────────────────────────────────
 
 const userSchema = new mongoose.Schema({
